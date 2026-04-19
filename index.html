@@ -1,0 +1,95 @@
+<!DOCTYPE html>
+<html lang="th">
+<head>
+    <link rel="stylesheet" href="style1.css">
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>รายการสินค้าแนะนำ</title>
+    <link rel="stylesheet" href="style6.css">
+</head>
+<body>
+
+    <header>
+        <header>
+    <h1>สินค้ามาใหม่</h1>
+    <p>เลือกชมสินค้าคุณภาพดีที่สุดสำหรับคุณ</p>
+    <a href="cart.html" style="text-decoration: none; color: white; background: #ff4757; padding: 10px 20px; border-radius: 5px; display: inline-block; margin-top: 10px;">
+        🛒 ตะกร้าของฉัน (<span id="cart-count">0</span>)
+    </a>
+</header>
+    </header>
+
+    <main class="product-container">
+        <div class="product-card">
+            <div class="product-image">
+                <img src="https://cdn.discordapp.com/attachments/1389582929109188629/1495497744062611682/--SWC001.jpg?ex=69e6764f&is=69e524cf&hm=0f89f992068e10f188b04ce32f7611b3be78e436a351cf94a19b6fa35a000075&" alt="Product 1">
+            </div>
+            <div class="product-info">
+                <h3>นาฬิกาสมาร์ทวอทช์</h3>
+                <p class="price">2,590 บาท</p>
+                <button class="btn-buy">เพิ่มลงตะกร้า</button>
+            </div>
+        </div>
+
+        <div class="product-card">
+            <div class="product-image">
+                <img src="https://cdn.discordapp.com/attachments/1389582929109188629/1495497755827769344/4860087-a1.jpg?ex=69e67651&is=69e524d1&hm=7f19bb28ba49ee9106c571e447ecdb9dc2c960d3dfc4fccdaeed81af1e02bee9&" alt="Product 2">
+            </div>
+            <div class="product-info">
+                <h3>หูฟังไร้สาย</h3>
+                <p class="price">1,890 บาท</p>
+                <button class="btn-buy">เพิ่มลงตะกร้า</button>
+            </div>
+        </div>
+
+        <div class="product-card">
+            <div class="product-image">
+                <img src="https://cdn.discordapp.com/attachments/1389582929109188629/1495497766720245780/2.png?ex=69e67654&is=69e524d4&hm=2b1cbceb1f23c846496cddd01e87d01d8975fb07ad3aa38349e33e092ca1af09&" alt="Product 3">
+            </div>
+            <div class="product-info">
+                <h3>คีย์บอร์ด RGB</h3>
+                <p class="price">3,200 บาท</p>
+                <button class="btn-buy">เพิ่มลงตะกร้า</button>
+            </div>
+        </div>
+
+        <div class="product-card">
+            <div class="product-image">
+                <img src="https://cdn.discordapp.com/attachments/1389582929109188629/1495497770692378825/logitech-g503lightspeed-1.jpg?ex=69e67655&is=69e524d5&hm=2a4fcee2547ccf741bccf8d380f80e26d825f8cfd418f2ed44aa1d42b504988c&" alt="Product 4">
+            </div>
+            <div class="product-info">
+                <h3>เมาส์เกมมิ่งไร้สาย</h3>
+                <p class="price">1,450 บาท</p>
+                <button class="btn-buy">เพิ่มลงตะกร้า</button>
+            </div>
+        </div>
+    </main>
+
+    <script>
+        let cart = JSON.parse(localStorage.getItem('myCart')) || [];
+        updateCartCount();
+
+        const buyButtons = document.querySelectorAll('.btn-buy');
+        buyButtons.forEach((button) => {
+            button.addEventListener('click', (e) => {
+                const productCard = e.target.closest('.product-card');
+                const productName = productCard.querySelector('h3').innerText;
+                const productPrice = productCard.querySelector('.price').innerText;
+                const priceValue = parseInt(productPrice.replace(/[^0-9]/g, ''));
+
+                const product = { id: Date.now(), name: productName, price: priceValue };
+                cart.push(product);
+                localStorage.setItem('myCart', JSON.stringify(cart));
+                updateCartCount();
+                alert(`เพิ่ม ${productName} แล้ว!`);
+            });
+        });
+
+        function updateCartCount() {
+            document.getElementById('cart-count').innerText = cart.length;
+        }
+    </script>
+</body>
+</html>
+</body>
+</html>

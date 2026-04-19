@@ -1,0 +1,91 @@
+<!DOCTYPE html>
+<html lang="th">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>ตะกร้าสินค้าของฉัน</title>
+    <link rel="stylesheet" href="style1.css">
+    <link rel="stylesheet" href="style6.css">
+    <style>
+        body { font-family: sans-serif; background-color: #f4f4f4; padding: 20px; }
+        .cart-container { max-width: 800px; margin: 0 auto; background: white; padding: 30px; border-radius: 15px; shadow: 0 4px 15px rgba(0,0,0,0.1); }
+        .cart-item { display: flex; justify-content: space-between; align-items: center; border-bottom: 1px solid #eee; padding: 15px 0; }
+        .cart-item:last-child { border-bottom: none; }
+        .item-info h4 { margin: 0; color: #333; }
+        .item-price { color: #2ecc71; font-weight: bold; }
+        .btn-remove { background: #ff4757; color: white; border: none; padding: 8px 12px; border-radius: 5px; cursor: pointer; }
+        .total-box { margin-top: 30px; border-top: 2px solid #333; padding-top: 20px; text-align: right; }
+        .total-box h2 { color: #2f3542; }
+        .btn-confirm { background: #2ed573; color: white; border: none; padding: 15px 30px; border-radius: 8px; font-size: 1.1rem; cursor: pointer; width: 100%; margin-top: 20px; transition: 0.3s; }
+        .btn-confirm:hover { background: #26af5c; }
+        .back-link { display: inline-block; margin-bottom: 20px; color: #3498db; text-decoration: none; }
+    </style>
+</head>
+<body>
+
+    <div class="cart-container">
+        <a href="index.html" class="back-link">⬅ กลับไปหน้าสินค้า</a>
+        <h1>รายการในตะกร้า</h1>
+        
+        <div id="cart-items-list">
+            </div>
+
+        <div class="total-box">
+            <span>ราคารวมทั้งหมด:</span>
+            <h2 id="total-amount">0 บาท</h2>
+            <button class="btn-confirm" onclick="checkout()">ยืนยันการสั่งซื้อ</button>
+        </div>
+    </div>
+
+    <script>
+        let cart = JSON.parse(localStorage.getItem('myCart')) || [];
+
+        function renderCart() {
+            const listContainer = document.getElementById('cart-items-list');
+            const totalDisplay = document.getElementById('total-amount');
+            
+            if (cart.length === 0) {
+                listContainer.innerHTML = "<p style='text-align:center; color:#888;'>ไม่มีสินค้าในตะกร้าของคุณ</p>";
+                totalDisplay.innerText = "0 บาท";
+                return;
+            }
+
+            let html = '';
+            let total = 0;
+
+            cart.forEach((item, index) => {
+                html += `
+                    <div class="cart-item">
+                        <div class="item-info">
+                            <h4>${item.name}</h4>
+                        </div>
+                        <div>
+                            <span class="item-price">${item.price.toLocaleString()} บาท</span>
+                            <button class="btn-remove" onclick="removeItem(${index})">ลบ</button>
+                        </div>
+                    </div>
+                `;
+                total += item.price;
+            });
+
+            listContainer.innerHTML = html;
+            totalDisplay.innerText = total.toLocaleString() + " บาท";
+        }
+
+        function removeItem(index) {
+            cart.splice(index, 1); // 
+            localStorage.setItem('myCart', JSON.stringify(cart)); // 
+            renderCart(); 
+        }
+        function checkout() {
+            if (cart.length === 0) {
+                alert("ตะกร้าว่างเปล่า! กรุณาเลือกสินค้าก่อน");
+            } else {
+                alert("ขอบคุณสำหรับการสั่งซื้อ! (ข้อมูลนี้สามารถส่งไปที่หลังบ้านได้ในอนาคต)");
+            }
+        }
+
+        renderCart();
+    </script>
+</body>
+</html>
